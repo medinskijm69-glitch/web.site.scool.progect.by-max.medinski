@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Media{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/media.css')}}">
+
+<div class="media-wrapper">
+
+
+    <header class="media-header">
+        <div class="accent-line"></div>
+        <h1>Media </h1>
+        <p class="subtitle">Матеріали про гейміфікацію у навчанні та роботі</p>
+    </header>
+
+    <!-- фото -->
+    <section class="media-section">
+        <h2 class="section-title">Фото що демонструють гейміфікацію</h2>
+        <p class="section-text">
+            На 1 фото лідерборд, на 2 фото прогресбар, на 3 фото ранги,
+        </p>
+
+        <div class="photo-grid">
+            {% for i in range(1,4) %}
+            <div class="photo-item fade">
+                <img src="{{ url_for('static', filename='uploads/photo' ~ i ~ '.jpg') }}">
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- відео -->
+    <section class="media-section">
+        <h2 class="section-title">Відео</h2>
+        <p class="section-text">Навчальне відео про використання гейміфікації у сучасних освітніх системах.</p>
+
+        <div class="video-box fade">
+            <video controls>
+                <source src="{{ url_for('static', filename='uploads/gamification_video.mp4') }}" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <!-- аудіо -->
+    <section class="media-section">
+        <h2 class="section-title">Аудіо</h2>
+        <p class="section-text">Озвучення теми "для чого потрібна гейміфікація".</p>
+
+        <div class="audio-box fade">
+            <audio controls>
+                <source src="{{ url_for('static', filename='uploads/gamification_audio.mp3') }}">
+            </audio>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

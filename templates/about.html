@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="/static/about.css">
+
+<div class="about-hero">
+    <h1 class="main-title">Про проєкт</h1>
+    <p class="subtitle">Тут ви дізнаєтесь, як створювався сайт та хто над ним працював</p>
+</div>
+
+<div class="about-section">
+    <div class="info-card">
+        <h2>Що це за сайт?</h2>
+        <p>
+            Це навчальний проєкт на тему “Гейміфікація у навчанні та роботі”.
+            На сайті можна створювати та переглядати пости, а також бачити
+            медіа-матеріали, що стосуються теми гейміфікації.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h2>Мета</h2>
+        <p>
+            Показати, як ігрові елементи можуть покращувати навчання, роботу
+            та мотивувати людей до розвитку. Сайт був створений студентами
+            Коломийського політехнічного коледжу.
+        </p>
+    </div>
+</div>
+
+<h2 class="team-title">Команда</h2>
+
+<div class="team-container">
+
+    <div class="team-card">
+        <img src="/static/team/Max.jpg" class="team-photo">
+        <h3>Мединський Максим</h3>
+        <p class="team-role">Розробка сайту, дизайн</p>
+    </div>
+
+    <div class="team-card">
+        <img src="/static/team/Lyk.jpg" class="team-photo">
+        <h3>Лукачик Захар</h3>
+        <p class="team-role">Фото, відео, аудіо, презентації</p>
+    </div>
+
+    <div class="team-card">
+        <img src="/static/team/volodimir.gif" class="team-photo">
+        <h3>Романюк Володимир</h3>
+        <p class="team-role">Пошук інформації</p>
+    </div>
+
+</div>
+
+{% endblock %}

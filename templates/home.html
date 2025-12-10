@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<body>
+    <div class="wrapper">
+
+
+
+    <div class="hero container">
+        <div class="hero--info">
+            <h2>Gamification</h2>
+            <h1>Вітаю вас на сайті про гейміфікацію тут ви можете дивитись і створювати пости</h1>
+            <p>Гейміфікація - це використання ігрових елементів у неігрових сферах, щоб зробити процес цікавішим і підвищити мотивацію</p>
+            <a href="create" class="btn button-link">Створити пост</a>
+        </div>
+
+        <img src="{{ url_for('static', filename='img/joystick.png') }}" alt="joystick">
+
+
+
+    </div>
+
+</div>
+
+<div class="container posts-preview">
+    <div class="posts-header">
+        <h3>Остані пости</h3>
+        <a href="{{ url_for('posts') }}" class="see-all">Дивитися все</a>
+    </div>
+
+    <div class="posts-grid">
+        {% for post in posts %}
+        <div class="post-card">
+            {% if post.image %}
+            <img src="{{ url_for('static', filename='uploads/') }}" alt="">
+            {% endif %}
+
+            <h4>{{ post.title }}</h4>
+            <p>{{ post.text[:120] }}...</p>
+
+            <a href="{{ url_for('post_detail', id=post.id) }}" class="btn small">
+                Дивитися більше
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

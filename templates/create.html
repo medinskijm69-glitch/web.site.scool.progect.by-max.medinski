@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Create post{% endblock %}
+
+{% block content %}
+
+<style>
+
+.create-wrapper {
+    max-width: 700px;
+    margin: 70px auto;
+    background: #0e0e0e;
+    padding: 40px;
+    border-radius: 8px;
+    padding-left: 40px;
+
+
+    box-shadow: 0 0 40px #0e0e0e;
+    animation: fadeUp 0.6s ease;
+
+}
+
+.create-title {
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+
+}
+
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #fff;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    background: #1C1C1C;
+    border: 1px solid #0000;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    box-shadow: 0 0 12px #960896;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+/* button */
+.btn-create {
+    margin-top: 15px;
+    padding: 14px;
+    background: #960896;
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-create:hover {
+    box-shadow: 0 0 12px #960896;
+    transform: translateY(-2px);
+}
+
+/* animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<div class="create-wrapper">
+
+    <h1 class="create-title">Створити пост</h1>
+
+    <form method="post" enctype="multipart/form-data" class="create-form">
+
+        <div class="form-group">
+            <label>Заголовок</label>
+            <input type="text" name="title" placeholder="Назва поста" required>
+        </div>
+
+        <div class="form-group">
+            <label>Текст</label>
+            <textarea name="text" rows="7" placeholder="Текст поста..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Картинка (необовʼязково)</label>
+            <input type="file" name="image" accept="image/*">
+        </div>
+
+        <button type="submit" class="btn-create">
+            Опублікувати
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+
+<style>
+
+.post-detail {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+
+
+.post-header {
+    position: sticky;
+    top: 0;
+    background: #0e0e0e;
+    padding: 20px 25px;
+    border-bottom: 1px solid #0e0e0e;
+    z-index: 100;
+}
+
+.post-header h1 {
+    color: #f1f1f1;
+    font-size: 30px;
+    margin: 0;
+}
+
+.post-date {
+    color: #fff;
+    font-size: 14px;
+}
+
+
+.post-image {
+    margin: 30px 0;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.post-image img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+/* текст */
+.post-content {
+    background: #0e0e0e;
+    padding: 30px;
+    border-radius: 14px;
+    color: #fff;
+    line-height: 1.75;
+    font-size: 17px;
+}
+
+/* коментарі */
+.comments {
+    margin-top: 50px;
+    background: #0e0e0e;
+    border-radius: 14px;
+    padding: 30px;
+
+}
+
+.comments h3 {
+    color: #fff;
+    margin-bottom: 20px;
+
+}
+
+
+
+}
+
+.comment:last-child {
+    border-bottom: none;
+
+}
+
+.comment-head {
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 14px;
+}
+
+.comment p {
+    margin-top: 6px;
+    color: #fff;
+}
+
+/* форма */
+.comment-form {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.comment-form input,
+.comment-form textarea {
+    background: #1C1C1C;
+    border: 1px solid #1C1C1C;
+    border-radius: 8px;
+    padding: 12px;
+    color: #fff;
+}
+
+.comment-form textarea {
+    min-height: 120px;
+}
+
+.comment-form button {
+    align-self: flex-start;
+    padding: 10px 22px;
+    background: #960896;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.comment-form button:hover {
+    background: #960896;
+}
+
+/* назад */
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+</style>
+
+
+<div class="post-detail">
+
+
+    <div class="post-header">
+        <h1>{{ post.title }}</h1>
+        <span class="post-date">
+            {{ post.created_at.strftime('%d.%m.%Y') if post.created_at else '' }}
+        </span>
+    </div>
+
+{% if post.image %}
+<div class="post-image">
+    <img src="{{ url_for('static', filename='uploads/' + post.image) }}" alt="">
+</div>
+{% endif %}
+
+
+    <!-- content -->
+    <div class="post-content">
+        {{ post.text | safe }}
+    </div>
+
+    <!-- comments -->
+    <div class="comments">
+
+        <h3>Коментарі ({{ post.comments|length }})</h3>
+
+        {% for comment in post.comments %}
+        <div class="comment">
+            <div class="comment-head">
+                <strong>{{ comment.author }}</strong>
+                <span>{{ comment.created_at.strftime('%d.%m.%Y %H:%M') }}</span>
+            </div>
+            <p>{{ comment.text }}</p>
+        </div>
+        {% endfor %}
+
+        <form method="post" class="comment-form">
+            <input type="text" name="author" placeholder="Ваше імʼя" required>
+            <textarea name="text" placeholder="Ваш коментар..." required></textarea>
+            <button type="submit">Опублікувати</button>
+        </form>
+
+    </div>
+
+    <a href="{{ url_for('posts') }}" class="back-link">← Назад до постів</a>
+
+</div>
+
+{% endblock %}

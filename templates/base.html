@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/posts.css') }}">
+</head>
+
+<body>
+
+
+    <header>
+        <div class="container">
+            <div class="logo">LOGO</div>
+
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/media">Media</a></li>
+                    <li><a href="/create">Create</a></li>
+                    <li><a href="/posts">Posts</a></li>
+                    <li><a href="/about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+
+<footer>
+    <div class="container footer-nav">
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('media') }}">Media</a></li>
+            <li><a href="{{ url_for('create') }}">Create</a></li>
+            <li><a href="{{ url_for('posts') }}">Posts</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+        </ul>
+
+        <p>© 2025 • Gamification Project • Created for Informatics</p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Posts{% endblock %}
+
+{% block content %}
+<div class="posts-page container">
+
+    <h1 class="posts-title">Нові пости</h1>
+
+    <div class="posts-grid">
+
+        {% for post in posts %}
+        <div class="post-card">
+
+        <div class="card-image">
+            <img
+    src="{% if post.image %}
+            {{ url_for('static', filename='uploads/' + post.image) }}
+         {% else %}
+            {{ url_for('static', filename='uploads') }}
+         {% endif %}"
+    alt="">
+
+            </div>
+
+            <div class="post-content">
+                <h3>{{ post.title }}</h3>
+
+                <p>
+                    {{ post.text[:120] }}{% if post.text|length > 120 %}...{% endif %}
+                </p>
+
+                <a href="{{ url_for('post_detail', id=post.id) }}" class="post-btn">
+                    Читати більше →
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}
